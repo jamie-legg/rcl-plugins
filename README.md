@@ -66,6 +66,8 @@ A look replaces the game's own file of the same path. Put the file in your plugi
 
 The originals are in the game's own folder. Copy one from there and change it, so its size and name are right. Fonts can't be changed.
 
+The usual pale or dark open arena draws no floor, sky or wall pictures, so a look that changes those shows nothing there. They show in the old grid arena: put the line `RCL_CLEAN_ARENA 0` in `autoexec.cfg`, in the same `var` folder as `plugins`. Say so in your `summary`.
+
 A language is a new file, such as `language/welsh.txt`. Its first line is `language Welsh`, and each line after that is the name of a text, a space and the text. The names are in the game's `language/english_base.txt`. A text you leave out stays English. A line that starts with `include` is refused, so take it out if you copied a file that has one.
 
 `palette.json` gives `"#RRGGBB"` for any of: `canvas`, `surface`, `surfaceRaised`, `surfaceSelected`, `borderSubtle`, `borderStrong`, `textPrimary`, `textSecondary`, `accent`, `onAccent`, `danger`. Leave out the ones you don't change.
