@@ -62,3 +62,13 @@ and already supported by the user's preview executable. Restoring those is
 separate from supplying the necessary generic host support to standard Rust
 builds. Neither an API 2 label nor substituting native screens satisfies both
 requirements. Competitive source remains preserved separately under RCL-526.
+
+
+## 0.4.0 corrective implementation
+
+The API 4 work restores native DirectWrite text, source layout/motion, full replay
+geometry, browser presentation, source previews, live camera application, preset
+group isolation and the three sound choices. It deliberately requires the host
+features instead of advertising API 2 compatibility. See
+[aesthetics-0.4.0-validation.md](aesthetics-0.4.0-validation.md) for evidence and
+remaining native-Windows and upstream acceptance limits.

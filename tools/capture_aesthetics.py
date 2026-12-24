@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Exercise the published API 2 executable using its existing screenshot mode.
+"""Capture the API 4 aesthetics package with the real Windows executable.
 
-Run under Xvfb on Linux, or directly on Windows. No host changes are required.
+Run under Xvfb on Linux, or directly on Windows. Profiles are isolated.
+The motion case requires the operating system menu-animation preference enabled.
 """
 from pathlib import Path
 import argparse
+import hashlib
 import json
 import shutil
 import subprocess
@@ -18,7 +20,7 @@ def main():
     parser.add_argument('exe',type=Path)
     parser.add_argument('--wine')
     parser.add_argument('--only',nargs='+',help='Capture only these named cases')
-    parser.add_argument('--out',type=Path,default=ROOT/'dist/captures-api2')
+    parser.add_argument('--out',type=Path,default=ROOT/'dist/captures-api4')
     args=parser.parse_args()
     args.out.mkdir(parents=True,exist_ok=True)
     profile=args.out/'profile'
@@ -27,15 +29,27 @@ def main():
     version=json.loads((ROOT/'plugins/modern-ui/plugin.json').read_text())['version']
     shutil.copyfile(ROOT/f'dist/modern-ui-{version}.rclp',profile/'plugins/modern-ui.rclp')
     cases={
-        'home':([],[],True,(1280,720)),
-        'home-small':([],[],True,(800,600)),
-        'settings':([1],[],True,(800,600)),
-        'presets':([1,0],[],True,(1280,720)),
-        'plugin-return':([2,0],[27,27,13,13],True,(1280,720)),
-        'disabled':([2,0],[13,27,27],True,(1280,720)),
-        'reenabled':([2,0],[13,27,27,13,13,13,27,27],True,(1280,720)),
-        'practice':([],[],False,(1280,720)),
-        'scoreboard':([],[],False,(1280,720)),
+        'motion':([],[],True,(800,600),'main'),
+        'home':([],[],True,(1920,1080),'main'),
+        'home-small':([],[],True,(800,600),'main'),
+        'settings':([1],[],True,(800,600),'mui_settings'),
+        'display':([1,1,0],[],True,(800,600),'display'),
+        'player':([1,0],[],True,(1280,720),'player'),
+        'camera':([1,1,1],[],True,(1280,720),'camera'),
+        'cameras':([1,1,1,0],[],True,(1280,800),'plugin:modern-ui:cameras'),
+        'walls':([1,1,2,0],[],True,(1280,800),'plugin:modern-ui:walls'),
+        'hud-settings':([1,1,1,7],[],True,(800,600),'hud'),
+        'browser':([0,0],[],True,(1280,800),'browser'),
+        'help':([2],[],True,(1280,800),'plugin:modern-ui:help'),
+        'font-small':([1,1,0],[40,40,40,40,13],True,(800,600),'display'),
+        'plugin-return':([1,3],[27,27],True,(1280,720),'main'),
+        'practice':([],[],False,(1280,720),'game'),
+        'scoreboard':([],[],False,(1280,720),'game'),
+        'pause':([],[],False,(1280,720),'main'),
+        'pause-cameras':([1,1,1,0],[],False,(1280,800),'plugin:modern-ui:cameras'),
+        'camera-applied':([1,1,1,0],[40,40,13,40,40,40,13],False,(1280,800),'plugin:modern-ui:cameras'),
+        'wall-applied':([1,1,2,0],[40,13,40,40,40,13],False,(1280,800),'plugin:modern-ui:walls'),
+        'glass-game':([1,1,2,0],[40,13,40,40,40,13,27,27,27,27,27],False,(1280,800),'game'),
     }
     results=[]
     if args.only:
@@ -44,15 +58,19 @@ def main():
         previous=args.out/'captures.json'
         if previous.exists():
             results=[r for r in json.loads(previous.read_text()) if r['name'] not in args.only]
-    for name,(path,keys,menu,size) in cases.items():
+    for name,(path,keys,menu,size,screen) in cases.items():
         if args.only and name not in args.only: continue
         (profile/'user.cfg').write_text('RCL_PLUGINS_ON modern-ui\nKEYS_IMPORTED 1\nCAMERA_IMPORTED 1\nFULLSCREEN 0\nMAX_FPS 60\n')
-        events=['0.1 k32','0.14 n32'] if menu else []
+        events=[]
         at=1.3
         def press(key):
             nonlocal at
             events.extend([f'{at:.3f} k{key}',f'{at+.025:.3f} n{key}'])
             at+=.17
+        if name.startswith('pause') or name in ('camera-applied','wall-applied','glass-game'):
+            at=2.0
+            press(27)
+            at+=.3
         for row in path:
             for key in [40]*row+[13]: press(key)
             at+=.2
@@ -60,7 +78,12 @@ def main():
             press(key)
             at+=.2
         if name=='scoreboard': events.append('2.0 d15')
+        if name=='browser': events.append('1.75 =browser-loading.bmp')
+        if name=='motion':
+            events=['0.15 =motion-enter.bmp','0.90 =motion-before.bmp',f'1.00 m{110+(307<<16)}',
+                    '1.05 =motion-hover-05.bmp','1.10 =motion-hover-10.bmp','1.20 =motion-hover-20.bmp','1.50 =motion-hover-50.bmp']
         duration=max(6 if name=='practice' else 3,at+1.2)
+        if name=='browser':duration=max(duration,10)
         bitmap=profile/f'{name}.bmp'
         command=([args.wine] if args.wine else [])+[str((profile/'rcl.exe').resolve()),'--shot',bitmap.name,str(duration),'--size',f'{size[0]}x{size[1]}']
         if menu: command.append('--menu')
@@ -68,9 +91,39 @@ def main():
         response=subprocess.run(command,cwd=profile,capture_output=True,timeout=120)
         (args.out/f'{name}.log').write_bytes(response.stdout+response.stderr)
         if response.returncode or not bitmap.is_file(): raise SystemExit(f'{name}: capture failed')
+        status=response.stdout.decode('utf-8','replace').splitlines()
+        expected=f'capture screen {screen} scores={str(name=="scoreboard").lower()}'
+        if expected not in status or 'capture plugin modern-ui running' not in status or 'capture native-font=true' not in status:
+            raise SystemExit(f'{name}: unexpected screen or inactive plugin; see log')
+        if name=='camera-applied' and 'capture camera mode=1 fov=50' not in status:
+            raise SystemExit('applied preset did not update the active camera')
+        if name in ('wall-applied','glass-game'):
+            cfg=(profile/'user.cfg').read_text()
+            if 'wall.glass' not in cfg or 'TEXTURE_MODE_1 9729' not in cfg:
+                raise SystemExit('applied wall preset did not persist')
         Image.open(bitmap).save(args.out/f'{name}.png')
         bitmap.unlink()
-        results.append({'name':name,'size':size,'script':events,'duration':duration})
+        if name=='browser':
+            loading=profile/'browser-loading.bmp'
+            if loading.exists():
+                Image.open(loading).save(args.out/'browser-loading.png')
+                loading.unlink()
+        if name=='motion':
+            motion=[]
+            for frame in sorted(profile.glob('motion-*.bmp')):
+                img=Image.open(frame).convert('RGB')
+                img.save(args.out/(frame.stem+'.png'))
+                if frame.stem.startswith('motion-hover-'):
+                    rows=[y for y in range(250,330) for x in range(75,83) if (lambda c:c[0]>180 and c[1]>180 and c[2]<100)(img.getpixel((x,y)))]
+                    if not rows:raise SystemExit('motion: focus marker missing')
+                    motion.append((frame.stem,sum(rows)/len(rows)))
+                frame.unlink()
+            ys=[y for _,y in motion]
+            # Thresholded raster coverage can shift the centroid by less than one pixel.
+            if len(set(ys))<3 or ys[-1]-ys[0]<5 or any(b+1<a for a,b in zip(ys,ys[1:])):
+                raise SystemExit(f'motion: expected gradual downward focus movement: {motion}')
+            (args.out/'motion.json').write_text(json.dumps(motion,indent=2)+'\n')
+        results.append({'name':name,'size':size,'script':events,'duration':duration,'exe_sha256':hashlib.sha256(args.exe.read_bytes()).hexdigest()})
         print(f'captured {name}',flush=True)
     (args.out/'captures.json').write_text(json.dumps(results,indent=2)+'\n')
 

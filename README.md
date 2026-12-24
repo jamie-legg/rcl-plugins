@@ -1,26 +1,21 @@
 # RCL plugins
 
-## Rust client (API 2)
+## Rust client: aesthetics 0.4.0 / API 4
 
-**Status, 2026-12-24:** 0.3.0 and 0.3.1 are incomplete appearance adaptations.
-The latest C++ source has been verified; the menu, font, motion, browser, sound
-and preset differences are defects or omissions in this port. See the
-[reference audit](docs/aesthetics-reference-audit.md). Package compatibility
-checks did not establish faithful appearance or functioning live preferences.
+[Download the Windows test bundle](https://github.com/jamie-legg/rcl-plugins/releases/download/modern-ui-v0.4.0/Retrocycles-Aesthetics-0.4.0-windows-x86_64.zip),
+or [download the plugin](https://github.com/jamie-legg/rcl-plugins/releases/download/modern-ui-v0.4.0/modern-ui.rclp)
+for an API 4 host. See [installation and validation limits](plugins/modern-ui/README.md).
 
-[Download Retrocycles Aesthetics 0.3.1](https://github.com/jamie-legg/rcl-plugins/releases/download/modern-ui-v0.3.1/modern-ui.rclp).
+The corrected renderer requires a compatible executable. Stock API 2 and the
+older API 3 preview do not support this package. Versions 0.3.0 and 0.3.1 were
+incomplete adaptations; see the [reference audit](docs/aesthetics-reference-audit.md).
+The reference remains the latest `37715/retrocycles` source, `7eb28e1d`.
 
-[Retrocycles Aesthetics](plugins/modern-ui/README.md) is the standalone visual
-skin for the standard Rust client. Put `modern-ui.rclp` in `plugins/` beside
-`rcl.exe`, then enable **Retrocycles Aesthetics** from the game's **Plugins** menu.
-No replacement client is needed. Its competitive functionality is preserved
-separately as an [experimental prototype](prototypes/rcl-competitive/README.md).
-
-`tools/rclp.py` checks and packs both API 1 and API 2 packages. API 2 uses the
-Rust client's [plugin contract](https://github.com/syn-acc/armagetronad-rust/blob/main/PLUGINS.md):
-it has permissions rather than `kind`/`hooks`, and supports fonts, native menu
-files, style files and presets. The signed catalogue format is unchanged;
-each client selects its own API version.
+Aesthetics contains no accounts, profiles, leaderboards, dashboards, queues or
+web access. The [competitive prototype](prototypes/rcl-competitive/README.md)
+is preserved separately. The catalogue remains subject to Syn's normal review
+and signing process. `tools/rclp.py` checks API 1 and Rust API 2–4 packages without
+changing the catalogue's signature format.
 
 ## Original C++ client (API 1)
 

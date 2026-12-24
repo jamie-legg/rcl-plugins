@@ -4,7 +4,7 @@ mui_resume_help	return to the current match.
 mui_play	play
 mui_play_help	choose online or practice.
 mui_settings	settings
-mui_settings_help	change player, display and sound settings.
+mui_settings_help	change player, display and audio settings.
 mui_team_help	join a team or spectate.
 mui_match	match actions
 mui_match_help	open voting and player moderation.
@@ -38,7 +38,8 @@ mui_binds	binds
 mui_binds_help	change your keyboard and mouse controls.
 mui_predict	predict objects
 mui_predict_help	predict cycle movement in network play.
-mui_identity_help	team name, spectating and the original game login.
+mui_account	team & account
+mui_account_help	team name, spectating and league login.
 mui_red	red
 mui_red_help	set the red component of your bike colour.
 mui_green	green
@@ -52,8 +53,8 @@ mui_camera_help	camera views, values, axes indicator and hud settings.
 mui_graphics	graphics
 mui_graphics_help	wall, floor and bike appearance.
 mui_looks	arena & camera presets
-mui_looks_help	choose the source client wall and camera presets.
-mui_full	fullscreen
+mui_looks_help	a camera by a known player, or a pale or night arena.
+mui_full	window mode
 mui_full_help	windowed or fullscreen.
 mui_size	resolution
 mui_size_help	output size in pixels.
@@ -69,8 +70,8 @@ mui_dist	distance
 mui_dist_help	base distance of the custom camera behind the bike.
 mui_pitch	angle
 mui_pitch_help	tilt of the custom camera. negative values look down.
-mui_turn	turn speed
-mui_turn_help	how fast the custom camera follows a turn.
+mui_turn	turn smoothing (ms)
+mui_turn_help	time the custom camera takes to follow a turn.
 mui_fov	field of view
 mui_fov_help	change how much of the arena fits on screen.
 mui_axes	axes indicator
@@ -90,7 +91,7 @@ mui_rubber_help	show remaining rubber.
 mui_meters	meters & hints
 mui_meters_help	size, exact values, the original gauges, menu hint.
 mui_score	score
-mui_score_help	show the score supplied by the game.
+mui_score_help	show your match totals.
 mui_fastest	highest speed
 mui_fastest_help	show the fastest player and speed this round.
 mui_alive	friends / enemies
@@ -133,8 +134,10 @@ mui_240_text	240 fps
 mui_240_help	
 mui_360_text	360 fps
 mui_360_help	
+main_menu_text	retrocycles
 ingame_menu_text	menu
 team_menu_title	team menu
+menuitem_exit_text	back
 player_police_text	player moderation
 voting_menu_text	voting
 network_menu_text	more ways to connect
@@ -145,6 +148,7 @@ mui_map_help	show the small map of the arena.
 plugins_no_preset	default
 plugins_preset_help	changes the settings that come with the preset. default puts yours back.
 
+main_menu_text	retrocycles
 ingame_menu_text	menu
 mui_cameras	camera presets
 mui_cameras_help	preview and apply a camera setup.
@@ -156,12 +160,18 @@ mui_sound_help	choose modern, legacy or off.
 mui_modern	modern
 mui_legacy	legacy
 mui_off	off
+menuitem_exit_text	back
+menuitem_exit_help	return to the previous menu.
 
 mui_font	font size
 mui_font_help	choose normal or small menu text.
 mui_normal	normal
 mui_small	small
 
+mui_profile my profile
+mui_profile_help your ranks and recent matches.
+mui_leaderboards leaderboards
+mui_leaderboards_help public rankings by game mode.
 
 mui_brake_value brake value
 mui_brake_value_help show brake remaining / maximum beside the meter.
@@ -179,13 +189,6 @@ mui_twelve_text 12 hour
 mui_twentyfour_text 24 hour
 mui_hint menu hint
 mui_hint_help show esc / menu in the top-right corner.
-main_menu_text	retrocycles
-menuitem_exit_text	back
-menuitem_exit_help	Return to the previous menu.
-mui_identity	authentication and teams
-mui_presets	appearance presets
-mui_presets_help	Choose wall and camera presets; changes restore when the skin is disabled.
-mui_interface	interface options
-mui_interface_help	HUD values, text hints and menu animation.
-mui_meters	HUD appearance
-mui_meters_help	Change the visual skin of the HUD.
+
+mui_windowed_text	windowed
+mui_fullscreen_text	fullscreen

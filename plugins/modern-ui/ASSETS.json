@@ -1,6 +1,6 @@
 {
-  "repository": "https://github.com/jamie-legg/retrocycles-rcl-client",
-  "revision": "8a573fb04c905761c93d4f35ca70fadcbcff2303",
+  "repository": "https://github.com/37715/retrocycles",
+  "revision": "7eb28e1d69f1f85f46f11c02a709e96c961b15bc",
   "files": {
     "sound/engine.wav": {
       "source": "native/classic-ui/audio/cyclrun.wav",
@@ -49,6 +49,50 @@
     "presets/wall.smooth/textures/dir_wall.png": {
       "source": "native/classic-ui/presets/wall-textures/koala/dir_wall.png",
       "sha256": "c64426d88f2709dff07ac40c6d728961f5bf7f51466c7cc084ed7c274a611d5c"
+    },
+    "images/camera-legacy.png": {
+      "source": "native/classic-ui/presets/camera-previews/legacy.png",
+      "sha256": "cb9a2b1d7fa3614467769deee29c1fbf4667e5bbdb7e191206ae3eaae97b8c25"
+    },
+    "images/camera-balanced.png": {
+      "source": "native/classic-ui/presets/camera-previews/balanced.png",
+      "sha256": "4a72fbce4cc29fb04da69bcd1ced7b465596a84d108edd82348735a6d0b40e8f"
+    },
+    "images/camera-elevated.png": {
+      "source": "native/classic-ui/presets/camera-previews/elevated.png",
+      "sha256": "677f7fedc2a75f4e3c06d7deffd6b9c5cdfd32ec5141926ac2fb1981b5caa176"
+    },
+    "images/camera-fixed.png": {
+      "source": "native/classic-ui/presets/camera-previews/fixed.png",
+      "sha256": "895206955726fd57bc5bfd5cb30d5ab189d6fa205d3683cd61e36f6eb07e29c1"
+    },
+    "images/camera-adaptive.png": {
+      "source": "native/classic-ui/presets/camera-previews/adaptive.png",
+      "sha256": "5bcf643abe45f3791148c8757b5a3ba14f099806ae46c143cf227a6db75b8c66"
+    },
+    "images/wall-legacy.png": {
+      "source": "native/classic-ui/presets/wall-previews/legacy.png",
+      "sha256": "430b1dfe4a28842b53d779c419bbc82711558eeab9adbc53b25f1cccbe0594c6"
+    },
+    "images/wall-glass.png": {
+      "source": "native/classic-ui/presets/wall-previews/glass.png",
+      "sha256": "74480b20f18b844fde4f1443318ed7eb7b354a35fbde933de50c2a93bab363da"
+    },
+    "images/wall-smooth.png": {
+      "source": "native/classic-ui/presets/wall-previews/smooth.png",
+      "sha256": "87b18c4875f45e7e7e1b01edc3874526c51a31a665371d42b5068b8ac5e44df1"
+    },
+    "images/wall-neon.png": {
+      "source": "native/classic-ui/presets/wall-previews/neon.png",
+      "sha256": "e2941ac893b98cf8edeffaf215cc6ff203152e7c6fe0b1bca2a4ae5083a76381"
+    },
+    "sound/hitmarker.wav": {
+      "source": "native/classic-ui/audio/hitmarker.wav",
+      "sha256": "8e447e3fdeadcf6f69f665c8918f166bc9edf1ec26d117a7526ea6c522d90dc0"
+    },
+    "sound/explosion.wav": {
+      "source": "native/classic-ui/audio/crash.wav",
+      "sha256": "75908d62666306bd39f76291825bd9fb7bfb9d277364d8162715cb4eba938001"
     }
   }
 }

@@ -1,109 +1,112 @@
--- Presentation adapted from Ellis's client, reference 8a573fb0.
--- Only the standard API 2 data is required. The host owns match scores.
+-- Aesthetics-only HUD, using the source typography and resource meters.
 local WHITE, MUTED, DARK = "#E6EDFA", "#ABBACF", "#26303F"
-local function text(x, y, size, value, side, colour)
-  -- API 2 sizes the whole atlas cell, including Manrope's vertical padding.
-  -- Keep the visible labels legible at 800x600 as well as larger windows.
-  local height=math.max(54,size*1620)
-  draw.text((x+1)*draw.width()/2, (1-y)*540-height/2,
-    tostring(value), height, colour or WHITE, 1, side or "left")
-end
-local function rect(x, y, w, h, colour)
-  draw.rect((x+1)*draw.width()/2, (1-y-h)*540, w*draw.width()/2, h*540, colour)
-end
-local function bar(x, y, w, value, colour)
-  value=math.max(0,math.min(1,value))
-  rect(x,y,w,.009,DARK)
-  if value>0 then rect(x,y,w*value,.009,colour) end
-end
-local function two(n) return (string.format("%.2f",n):gsub("%.?0+$","")) end
+local PEN = WHITE
 
-function on_load() on_settings() end
-function on_settings()
-  draw.replace("hud",not settings.get("original_hud",false))
-  -- API 2 has no authoritative team score table; retain the game's scoreboard.
-  draw.replace("scores",false)
+local function X(x) return (x + 1) * draw.width() / 2 end
+local function Y(y) return (1 - y) * 540 end
+local function text(x, y, h, s, side, colour, alpha)
+  draw.text(X(x), Y(y) - h * 270, tostring(s), h * 540, colour or PEN, alpha or 1, side or "left")
 end
-function on_frame_hud()
-  if settings.get("original_hud",false) or not game.shows("hud") or game.scores() then return end
-  local me=game.me()
-  if not me then return end
-  local watched=game.watched and game.watched() or me
-  local ink=draw.ink() and "#1C2430" or WHITE
-  local size=({small=.75,normal=1,large=1.5})[settings.get("meter_size","normal")] or 1
-  if game.shows("speed") and watched.speed then text(-.90,-.86,.049,math.floor(watched.speed).." m/s","left",ink) end
-  local net={}
-  if game.shows("ping") then net[#net+1]=math.floor(me.ping).." ms" end
-  if game.shows("fps") then net[#net+1]=game.fps().." fps" end
-  text(-.90,-.923,.028,table.concat(net,"  /  "),"left",ink)
-  -- Missing spectator resources stay absent, rather than being shown as zero.
-  local width,y=.18*size,-.923+.043*size
-  if game.shows("rubber") and watched.rubber then
-    local x,left=-.02-width,1-watched.rubber
-    bar(x,y,width,left,"#48D185")
-    text(x,-.923,.028*size,"rubber","left",ink)
-    if settings.get("rubber_value",false) and watched.rubber_max then
-      text(x+width,y+.034*size,.030*size,two(left*watched.rubber_max).." / "..two(watched.rubber_max),"right",ink)
-    end
+local function rect(x1, y1, x2, y2, colour, alpha)
+  draw.rect(X(x1), Y(y2), X(x2) - X(x1), Y(y1) - Y(y2), colour, alpha or 1)
+end
+local function cut(s, h, wide)
+  if draw.text_width(s, h * 540) * 2 / draw.width() <= wide then return s end
+  while #s > 0 and draw.text_width(s .. "...", h * 540) * 2 / draw.width() > wide do s = s:sub(1, -2) end
+  return s .. "..."
+end
+
+local function two(n) return (string.format("%.2f", n):gsub("%.?0+$", "")) end
+-- what is left fades to red
+local function bar(x, y, w, h, left, r, g, b)
+  left = math.max(0, math.min(1, left))
+  local k = left * left * (3 - 2 * left)
+  local function mix(a, c) return math.floor((c + (a - c) * k) * 255 + 0.5) end
+  rect(x, y, x + w, y + h, DARK)
+  if left > 0 then rect(x, y, x + w * left, y + h, string.format("#%02X%02X%02X", mix(r, .98), mix(g, .24), mix(b, .28))) end
+end
+
+local function display(me)
+  local watched = game.watched() or me
+  local base, value = -.923, -.86
+  if game.shows("speed") then text(-.90, value, .049, watched.speed and math.floor(watched.speed) .. " m/s" or "- m/s") end
+  local net = {}
+  if game.shows("ping") then net[1] = math.floor(watched.ping or me.ping) .. " ms" end
+  if game.shows("fps") then net[#net + 1] = game.fps() .. " fps" end
+  text(-.90, base, .028, table.concat(net, "  /  "))
+  local k = ({small=.75,normal=1,large=1.5,extra=2})[settings.get("meter_size", "normal")] or settings.get("size", 1)
+  local w, y = .18 * k, base + .043 * k
+  local at = .02 - w - .04
+  if settings.get("meter_style", "modern") == "legacy" then
+    draw.resource_gauges(settings.get("rubber_value", false), settings.get("brake_value", false))
+  else
+  if game.shows("rubber") then
+    local left, most = watched.rubber and 1 - watched.rubber or 0, watched.rubber_max or 0
+    bar(at, y, w, .008 * k, left, .28, .82, .52)
+    text(at, base, .028 * k, "rubber")
+    if settings.get("rubber_value", false) then text(at + w, y + .034 * k, .030 * k, two(left * most) .. " / " .. two(most), "right") end
   end
-  if game.shows("brake") and watched.brakes then
-    bar(.06,y,width,watched.brakes,"#6B91FF")
-    text(.06,-.923,.028*size,"brake","left",ink)
-    if settings.get("brake_value",false) then text(.06+width,y+.034*size,.030*size,two(watched.brakes).." / 1","right",ink) end
+  at = at + w + .08
+  if game.shows("brake") then
+    bar(at, y, w, .008 * k, watched.brakes or 0, .42, .57, 1)
+    text(at, base, .028 * k, "brake")
+    if settings.get("brake_value", false) then text(at + w, y + .034 * k, .030 * k, two(watched.brakes or 0) .. " / 1", "right") end
+  end
   end
   if game.shows("score") then
-    text(.91,-.86,.049,me.score,"right",ink)
-    text(.91,-.923,.028,"score","right",ink)
+    text(.91, value, .049, me.score, "right")
+    text(.91, base, .028, "score", "right")
   end
   if game.shows("fastest") then
-    local fastest=game.fastest()
-    if fastest then
-      local name=fastest.name:sub(1,24)
-      text(.93,-.693,.027,"fastest: "..name.."  "..math.floor(fastest.speed).." m/s","right",ink)
-    end
+    local f = game.fastest()
+    if f then text(.55, -.693, .027, cut("fastest: " .. f.name .. "  " .. math.floor(f.speed) .. " m/s", .027, .40)) end
   end
   if game.shows("alive") then
-    local friends,enemies,team=0,0,nil
-    local players=game.players()
-    for _,p in ipairs(players) do if p.own then team=p.team end end
-    for _,p in ipairs(players) do if p.alive then
-      if p.own or team and team~="" and p.team==team then friends=friends+1 else enemies=enemies+1 end
+    local friends, enemies, team = 0, 0, nil
+    local all = game.players()
+    for _, p in ipairs(all) do if p.id == watched.id then team = p.team end end
+    for _, p in ipairs(all) do if p.alive then
+      if p.team == team then friends = friends + 1 else enemies = enemies + 1 end
     end end
-    text(.93,-.745,.027,"enemies: "..enemies.."  friends: "..friends,"right",ink)
+    text(.55, -.745, .027, "enemies: " .. enemies .. "  friends: " .. friends)
   end
+end
+
+local function corner()
   if game.shows("time") then
-    local c=game.clock()
-    local value=game.shows("time_24") and string.format("%02d:%02d",c.hour,c.minute)
-      or string.format("%d:%02d %s",(c.hour+11)%12+1,c.minute,c.hour>=12 and "pm" or "am")
-    text(.93,.93,.030,value,"right",ink)
+    local c = game.clock()
+    local s = game.shows("time_24") and string.format("%02d:%02d", c.hour, c.minute)
+      or string.format("%d:%02d %s", (c.hour + 11) % 12 + 1, c.minute, c.hour >= 12 and "pm" or "am")
+    text(.93, .93, .030, s, "right")
   end
-  if settings.get("hint",true) then text(.93,.875,.030,"esc / menu","right",ink) end
+  if settings.get("hint", true) then text(.93, .875, .030, "esc / menu", "right") end
+end
+
+function on_load()
+  for key,default in pairs({rubber_value=false,brake_value=false,meter_style="modern",meter_size="normal",hint=true}) do settings.set(key,settings.get(key,default)) end
+  on_settings()
+end
+function on_settings()
+  draw.replace("hud", true)
+  draw.replace("scores", false)
+end
+function on_frame_hud()
+  PEN = WHITE
+  if game.scores() then return end
+  if draw.ink() then PEN = "#1C2430" end
+  local me = game.me()
+  if not me then return end
+  if game.shows("hud") then display(me) corner() end
+end
+-- outside a game the menus stand on a calm dark ground; over a game the client darkens the picture itself
+function on_frame_menu()
+  if not game.time() then draw.rect(0, 0, draw.width(), 1080, "#070808") end
 end
 
 function on_menu(page)
-  if page=="help" then
-    menu.page("speed and control","speed")
-    menu.page("turn timing","turns")
-    menu.page("rubber","rubber")
-  elseif page=="speed" then
-    menu.text("Ride parallel to a trail to gain speed.")
-    menu.text("Hold brake to slow down. Limited brakes recharge when released.")
-    menu.text("More speed means less time to react; keep room to turn.")
-  elseif page=="turns" then
-    menu.text("The server sets the minimum delay between turns.")
-    menu.text("At higher speeds you cover more distance during that delay.")
-    menu.text("Practise r-r-r-l or l-l-l-r to reverse alongside your trail.")
-  elseif page=="rubber" then
-    menu.text("Rubber can slow your bike near a collision, buying time to turn.")
-    menu.text("Turn away before it runs out, then let it recover.")
-    menu.text("Available rubber and recovery depend on the server.")
-  else
-    menu.toggle("original HUD","original_hud",false)
-    menu.toggle("rubber value","rubber_value",false)
-    menu.toggle("brake value","brake_value",false)
-    menu.choice("meter size","meter_size","normal",{"small","normal","large"})
-    menu.toggle("menu hint","hint",true)
-    menu.toggle("menu animation","motion",true)
-    menu.text("Back returns to the menu. Use This Plugin switches the skin on or off.")
-  end
+  menu.heading("retrocycles aesthetics")
+end
+
+function on_death()
+  if menu.preset("sound")=="" then sound.play("sound/hitmarker.wav",1) end
 end

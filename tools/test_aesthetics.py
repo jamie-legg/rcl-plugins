@@ -24,7 +24,7 @@ class Distribution(unittest.TestCase):
         files=self.files()
         info=json.loads(files['plugin.json'])
         self.assertEqual(problems(files,info)[0],[])
-        self.assertEqual(info['api'],2)
+        self.assertEqual(info['api'],4)
         self.assertNotIn('web',info['permissions'])
         self.assertNotIn('credentials',info['permissions'])
         for forbidden in [b'web.',b'credentials.',b'leaderboards',b':profile',b':board_',b'menu.canvas',b'menu.go']:
@@ -44,7 +44,10 @@ class Distribution(unittest.TestCase):
                 self.assertLessEqual(max(width,height),2048)
                 pixels+=width*height
         self.assertLessEqual(pixels,32000000)
-        self.assertEqual(len(list((PLUGIN/'images').glob('replay-[0-9]*.png'))),128)
+        self.assertEqual(len(list((PLUGIN/'images').glob('replay-[0-9]*.png'))),0)
+        self.assertEqual(len(list((PLUGIN/'images').glob('camera-*.png'))),5)
+        self.assertEqual(len(list((PLUGIN/'images').glob('wall-*.png'))),4)
+        self.assertIn(b'draw.lines', (PLUGIN/'main.lua').read_bytes())
 
     def test_competitive_prototype_is_separate_and_not_catalogued(self):
         p=ROOT/'prototypes/rcl-competitive'

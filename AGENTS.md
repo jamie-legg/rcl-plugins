@@ -3,7 +3,8 @@
 `plugins/modern-ui` is intended to port the appearance of Ellis's C++ CLIENT.
 The released API 2 packages 0.3.0 and 0.3.1 are incomplete adaptations and were
 rejected for design and functional differences. Compatibility is not visual
-acceptance. See `docs/aesthetics-reference-audit.md` for the verified findings.
+acceptance. The corrective API 4 release is 0.4.0; see
+`docs/aesthetics-0.4.0-validation.md` and the historical reference audit.
 
 Canonical reference: https://github.com/37715/retrocycles, `og-0.2.9-ui`.
 Live HEAD verified on 2026-12-24: 7eb28e1d69f1f85f46f11c02a709e96c961b15bc.
@@ -22,7 +23,8 @@ when resuming work; do not substitute historical screenshots or an older branch.
   preserve preview, pending/current/applied state and functioning live changes.
 - Do not silently replace required features with generic native menus to fit
   API 2. Separate package defects from missing host support. The user's a5d7c3d
-  preview supports API 3 features; the current stock host does not. Report the
+  preview supports API 3 features; the corrected 0.4.0 package requires the API 4
+  companion host. The current stock host is API 2. Report the
   exact compatibility requirements instead of claiming support on every build.
 - Edit `src/modern-ui/*.lua`, then run `python tools/build_modern_ui.py`.
 - Test the packed file on every host claimed to support it. Loading, packaging,
