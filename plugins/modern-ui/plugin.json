@@ -1,0 +1,15 @@
+{
+  "id": "modern-ui",
+  "name": "Retrocycles Aesthetics",
+  "version": "0.3.0",
+  "api": 2,
+  "author": "Ellis / retrocycles contributors",
+  "licence": "GPL-2.0-or-later; Manrope OFL-1.1",
+  "summary": "Visual skin: Manrope, compact menus, recorded menu artwork, original UI sounds, wall and camera presets, and a minimal HUD.",
+  "permissions": [
+    "hud",
+    "game",
+    "settings",
+    "menu"
+  ]
+}

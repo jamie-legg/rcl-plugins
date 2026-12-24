@@ -1,0 +1,54 @@
+{
+  "repository": "https://github.com/jamie-legg/retrocycles-rcl-client",
+  "revision": "8a573fb04c905761c93d4f35ca70fadcbcff2303",
+  "files": {
+    "sound/engine.wav": {
+      "source": "native/classic-ui/audio/cyclrun.wav",
+      "sha256": "d08cf0c91e29cf05f70312d0de93b070b2ef0b2245e019476473339ebc297a87"
+    },
+    "sound/turn.wav": {
+      "source": "native/classic-ui/audio/turn.wav",
+      "sha256": "ba87bf52441aac29448e63dcccece13fee39950ff82587131622f3c5dac561bd"
+    },
+    "sound/spark.wav": {
+      "source": "native/classic-ui/audio/scrape.wav",
+      "sha256": "8a84c64545c80bac41a0e21912d297c7a65c8c7a0e10a5e1360a7abaf58d805e"
+    },
+    "sound/menu_move.wav": {
+      "source": "native/classic-ui/audio/focus.wav",
+      "sha256": "c219cd86f7a708194f8637de1a094224731086ce33f48b3bd171c27e773fbdc1"
+    },
+    "sound/menu_choose.wav": {
+      "source": "native/classic-ui/audio/activate.wav",
+      "sha256": "456fe6a02addb10b917d018e6e346326e948775e3b0d6fc85864d5327ee0ec8b"
+    },
+    "fonts/manrope.ttf": {
+      "source": "native/light/assets/fonts/Manrope-Text.ttf",
+      "sha256": "a01010ac47476e20487a66d46c6e2d4e24c4abcbef88c0e4482066d6e51a025f"
+    },
+    "data/replay.json": {
+      "source": "native/classic-ui/replay/leaderboard-replay-v1.json",
+      "sha256": "6aec8a2384f6e3f36046b5b05e7632500376b7d0e3517c69948ee5d07fcd6c0c"
+    },
+    "data/replay-origin.json": {
+      "source": "native/classic-ui/replay/provenance.json",
+      "sha256": "99c65cad178d7e0c7a6a121fe08a096dc98d98af8f96f140b5b86a196cb1ebbf"
+    },
+    "data/preset-origins.json": {
+      "source": "native/classic-ui/presets/sources.json",
+      "sha256": "b57f2febeed3a1af9f77ee00a6b1d71cb09ccefaa57a1d57613023dca8d7c8e7"
+    },
+    "presets/wall.legacy/textures/dir_wall.png": {
+      "source": "native/classic-ui/presets/wall-textures/original/dir_wall.png",
+      "sha256": "99166c0f5a29c0098303a4b7096edbbb339662e80d2892660c1bd4497bc0dfe9"
+    },
+    "presets/wall.glass/textures/dir_wall.png": {
+      "source": "native/classic-ui/presets/wall-textures/ellis/dir_wall.png",
+      "sha256": "b7f78c73b95c5c3f0e38b1bcd6838f8360a81baa0fc435ec6904e2a7161154d2"
+    },
+    "presets/wall.smooth/textures/dir_wall.png": {
+      "source": "native/classic-ui/presets/wall-textures/koala/dir_wall.png",
+      "sha256": "c64426d88f2709dff07ac40c6d728961f5bf7f51466c7cc084ed7c274a611d5c"
+    }
+  }
+}

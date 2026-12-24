@@ -1,5 +1,26 @@
 # RCL plugins
 
+## Rust client (API 2)
+
+[Download Retrocycles Aesthetics](https://github.com/jamie-legg/rcl-plugins/releases/download/modern-ui-v0.3.0/modern-ui.rclp).
+
+[Retrocycles Aesthetics](plugins/modern-ui/README.md) is the standalone visual
+skin for the standard Rust client. Put `modern-ui.rclp` in `plugins/` beside
+`rcl.exe`, then enable **Retrocycles Aesthetics** from the game's **Plugins** menu.
+No replacement client is needed. Its competitive functionality is preserved
+separately as an [experimental prototype](prototypes/rcl-competitive/README.md).
+
+`tools/rclp.py` checks and packs both API 1 and API 2 packages. API 2 uses the
+Rust client's [plugin contract](https://github.com/syn-acc/armagetronad-rust/blob/main/PLUGINS.md):
+it has permissions rather than `kind`/`hooks`, and supports fonts, native menu
+files, style files and presets. The signed catalogue format is unchanged;
+each client selects its own API version.
+
+## Original C++ client (API 1)
+
+The instructions below apply to the older API 1 host, including its different
+installation directory. They do not describe installation into the Rust client.
+
 A plugin changes how Retrocycles RCL looks, shows something more on screen, or helps you practise. This is everything you need to make one and share it.
 
 ## Make one in five minutes
