@@ -2,6 +2,11 @@
 
 ## 2026-12-24
 
+- RCL-525: Aesthetics 0.4.2 / API 6 fixes initial floor/bike labels and preserves
+  imported filtering; the companion client defaults to 360 FPS. Added the full
+  cumulative client integration handoff, exact patch/file inventory generation
+  and actual copy/rescan/enable/restart acceptance.
+
 - RCL-525: Aesthetics 0.4.1 ports the match scoreboard without incomplete K/D,
   disables visual explosions, enlarges menu text, preserves play emphasis in
   both font modes, balances modern game audio and adds the camera minimap toggle.

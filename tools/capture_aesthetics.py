@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture the API 5 aesthetics package with the real Windows executable.
+"""Capture the aesthetics package with the real Windows executable.
 
 Run under Xvfb on Linux, or directly on Windows. Profiles are isolated.
 The motion case requires the operating system menu-animation preference enabled.
@@ -20,7 +20,7 @@ def main():
     parser.add_argument('exe',type=Path)
     parser.add_argument('--wine')
     parser.add_argument('--only',nargs='+',help='Capture only these named cases')
-    parser.add_argument('--out',type=Path,default=ROOT/'dist/captures-api5')
+    parser.add_argument('--out',type=Path,default=ROOT/'dist/captures-api6')
     args=parser.parse_args()
     args.out.mkdir(parents=True,exist_ok=True)
     profile=args.out/'profile'
@@ -34,6 +34,10 @@ def main():
         'home-small':([],[],True,(800,600),'main'),
         'settings':([1],[],True,(800,600),'mui_settings'),
         'display':([1,1,0],[],True,(800,600),'display'),
+        'fps-default':([1,1,0],[],True,(800,600),'display'),
+        'graphics-initial':([1,1,2],[],True,(1280,720),'mui_graphics'),
+        'graphics-clear':([1,1,2],[],True,(1280,720),'mui_graphics'),
+        'graphics-filtered':([1,1,2],[],True,(1280,720),'mui_graphics'),
         'player':([1,0],[],True,(1280,720),'player'),
         'camera':([1,1,1],[],True,(1280,720),'camera'),
         'cameras':([1,1,1,0],[],True,(1280,800),'plugin:modern-ui:cameras'),
@@ -67,7 +71,11 @@ def main():
             results=[r for r in json.loads(previous.read_text()) if r['name'] not in args.only]
     for name,(path,keys,menu,size,screen) in cases.items():
         if args.only and name not in args.only: continue
-        (profile/'user.cfg').write_text('RCL_PLUGINS_ON modern-ui\nKEYS_IMPORTED 1\nCAMERA_IMPORTED 1\nFULLSCREEN 0\nMAX_FPS 60\n')
+        config='RCL_PLUGINS_ON modern-ui\nKEYS_IMPORTED 1\nCAMERA_IMPORTED 1\nFULLSCREEN 0\n'
+        if name!='fps-default': config+='MAX_FPS 60\n'
+        if name=='graphics-clear': config+='FLOOR_DETAIL 0\nTEXTURE_MODE_2 -1\n'
+        if name=='graphics-filtered': config+='FLOOR_DETAIL 1\nTEXTURE_MODE_2 9728\n'
+        (profile/'user.cfg').write_text(config)
         if name=='home-small-font':
             with (profile/'user.cfg').open('a') as f: f.write('RCL_PLUGIN_PRESET_MODERN-UI font.small\n')
         events=[]
@@ -110,6 +118,11 @@ def main():
             raise SystemExit(f'{name}: unexpected screen or inactive plugin; see log')
         if name=='camera-applied' and 'capture camera mode=1 fov=50' not in status:
             raise SystemExit('applied preset did not update the active camera')
+        if name in ('graphics-initial','graphics-clear','graphics-filtered','fps-default'):
+            cap=360 if name=='fps-default' else 60
+            floor,bike={'graphics-clear':(0,-1),'graphics-filtered':(1,9728)}.get(name,(3,9987))
+            expected=f'capture preferences fps={cap} floor={floor} floor-filter=9987 bike={bike}'
+            if expected not in status: raise SystemExit(name+': unexpected initial preferences')
         if name in ('wall-applied','glass-game'):
             cfg=(profile/'user.cfg').read_text()
             if 'wall.glass' not in cfg or 'TEXTURE_MODE_1 9729' not in cfg:

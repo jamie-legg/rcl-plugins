@@ -137,7 +137,7 @@ def problems(files):
     except ValueError as e:
         return ['plugin.json cannot be read: %s' % e], None
 
-    if type(info.get('api')) is int and info['api'] in (2, 3, 4, 5):
+    if type(info.get('api')) is int and info['api'] in (2, 3, 4, 5, 6):
         from rclp_api2 import problems as api2_problems
         return api2_problems(files, info)
 

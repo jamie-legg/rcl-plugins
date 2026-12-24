@@ -24,7 +24,7 @@ class Distribution(unittest.TestCase):
         files=self.files()
         info=json.loads(files['plugin.json'])
         self.assertEqual(problems(files,info)[0],[])
-        self.assertEqual(info['api'],5)
+        self.assertEqual(info['api'],6)
         self.assertNotIn('web',info['permissions'])
         self.assertNotIn('credentials',info['permissions'])
         for forbidden in [b'web.',b'credentials.',b'leaderboards',b':profile',b':board_',b'menu.canvas',b'menu.go']:

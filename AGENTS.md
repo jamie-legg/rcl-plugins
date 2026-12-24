@@ -47,3 +47,7 @@ Latest user steering (2026-12-24), implemented by 0.4.1 / API 5:
   watched-rider turn gain. Do not rewrite the source sound assets.
 - API 5 adds the full scoreboard snapshot, visual-effect replacement and sound
   balance metadata. 0.4.0's API 4 executable must also be upgraded for 0.4.1.
+
+0.4.2 requires API 6 semantic floor/bike selectors. Fresh client MAX_FPS is 360;
+saved explicit values remain intact. Keep docs/aesthetics-client-integration.md
+and the release's complete patch/inventory current when changing host support.
