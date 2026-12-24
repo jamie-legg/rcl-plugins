@@ -1,5 +1,10 @@
 # Aesthetics 0.3.1: menu scale correction
 
+Subsequent user review rejected this package. The
+[2026-12-24 reference audit](aesthetics-reference-audit.md) records the verified
+source revision and specific design/functional differences. The checks below
+do not establish visual acceptance or working live camera preferences.
+
 RCL-525, 2026-12-24. Ellis confirmed the installed version was 0.3.0. The
 published package was loading; the appearance complaint was not explained by an
 old package. Reproducing 0.3.0 in the exact a5d7c3d preview executable confirmed

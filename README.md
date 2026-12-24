@@ -2,6 +2,12 @@
 
 ## Rust client (API 2)
 
+**Status, 2026-12-24:** 0.3.0 and 0.3.1 are incomplete appearance adaptations.
+The latest C++ source has been verified; the menu, font, motion, browser, sound
+and preset differences are defects or omissions in this port. See the
+[reference audit](docs/aesthetics-reference-audit.md). Package compatibility
+checks did not establish faithful appearance or functioning live preferences.
+
 [Download Retrocycles Aesthetics 0.3.1](https://github.com/jamie-legg/rcl-plugins/releases/download/modern-ui-v0.3.1/modern-ui.rclp).
 
 [Retrocycles Aesthetics](plugins/modern-ui/README.md) is the standalone visual
