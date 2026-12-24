@@ -10,7 +10,7 @@
   "proportional": true,
   "lower": true,
   "sliders": true,
-  "rows": 0.72,
-  "heading": 1.65,
-  "edge": 0.12
+  "rows": 1.15,
+  "heading": 2.4,
+  "edge": 0.22
 }

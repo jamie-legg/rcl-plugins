@@ -66,7 +66,8 @@ class Distribution(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             command=[sys.executable,str(ROOT/'tools/rclp.py'),'pack',str(PLUGIN),temp]
             subprocess.run(command,check=True,capture_output=True)
-            out=Path(temp)/'modern-ui-0.3.0.rclp'
+            info=json.loads((PLUGIN/'plugin.json').read_text())
+            out=Path(temp)/f"modern-ui-{info['version']}.rclp"
             before=out.read_bytes()
             subprocess.run(command,check=True,capture_output=True)
             self.assertEqual(before,out.read_bytes())

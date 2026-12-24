@@ -2,7 +2,7 @@
 
 ## Rust client (API 2)
 
-[Download Retrocycles Aesthetics](https://github.com/jamie-legg/rcl-plugins/releases/download/modern-ui-v0.3.0/modern-ui.rclp).
+[Download Retrocycles Aesthetics 0.3.1](https://github.com/jamie-legg/rcl-plugins/releases/download/modern-ui-v0.3.1/modern-ui.rclp).
 
 [Retrocycles Aesthetics](plugins/modern-ui/README.md) is the standalone visual
 skin for the standard Rust client. Put `modern-ui.rclp` in `plugins/` beside

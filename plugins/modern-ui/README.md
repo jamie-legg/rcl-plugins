@@ -4,6 +4,9 @@ A visual skin for the **standard Armagetron Advanced 0.2.9-r Rust client,
 plugin API 2**. No replacement executable is required. The plugin ID stays
 `modern-ui`, so this replaces the earlier Modern UI or combined preview.
 
+Version **0.3.1** corrects the undersized title and menu text in 0.3.0 and restores
+the source client's left margin. The plugin details show the installed version.
+
 Manrope, compact mouse-enabled menus, recorded menu artwork, the source client's
 UI sounds, wall and camera presets, and a minimal HUD come from Ellis's client.
 There are no leaderboards, RCL profiles, account dashboards, queues, HTTP requests
@@ -12,7 +15,7 @@ settings. The game's own scoreboard supplies match and team scores.
 
 ## Install
 
-1. Download [**modern-ui.rclp**](https://github.com/jamie-legg/rcl-plugins/releases/download/modern-ui-v0.3.0/modern-ui.rclp).
+1. Download [**modern-ui.rclp**](https://github.com/jamie-legg/rcl-plugins/releases/download/modern-ui-v0.3.1/modern-ui.rclp).
    Keep that exact filename.
 2. Put it in **plugins/** beside your existing **rcl.exe**. Replace an older
    `modern-ui.rclp` if present; keep your existing `user.cfg`.
@@ -25,6 +28,7 @@ on the main menu to enable it again. During a game, enabling waits for the next
 round, as in the standard host.
 
 After replacing a package, restart the game or use **Plugins → Load Again**.
+**Find More** opens the online catalogue; **Load Again** rescans your local files.
 A developer folder `plugins/modern-ui/` takes precedence over the package: move
 that folder out of `plugins/` when testing a downloaded package. If recovering
 from the old combined preview, close the client before replacing its package.
@@ -43,6 +47,10 @@ restores your previous appearance and preset settings.
 
 The API 2 host controls menu geometry, font metrics, its opening title and
 server browser. Those parts cannot reproduce every C++ or custom API 3 detail.
+In particular, individual menu rows cannot have different type sizes, help text
+uses the host's small fixed size, and per-page title positions and illustrated
+preset cards from the earlier custom preview are unavailable. This release
+corrects the scale and margin; it does not claim exact presentation parity.
 The recorded menu walls use 128 cached trajectory plots with a cross-fade;
 rider markers follow the original samples. This keeps rendering within API 2's
 frame budget without requiring its host to add line batching.

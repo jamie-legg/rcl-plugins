@@ -24,7 +24,8 @@ def main():
     profile=args.out/'profile'
     (profile/'plugins').mkdir(parents=True,exist_ok=True)
     shutil.copyfile(args.exe,profile/'rcl.exe')
-    shutil.copyfile(ROOT/'dist/modern-ui-0.3.0.rclp',profile/'plugins/modern-ui.rclp')
+    version=json.loads((ROOT/'plugins/modern-ui/plugin.json').read_text())['version']
+    shutil.copyfile(ROOT/f'dist/modern-ui-{version}.rclp',profile/'plugins/modern-ui.rclp')
     cases={
         'home':([],[],True,(1280,720)),
         'home-small':([],[],True,(800,600)),
