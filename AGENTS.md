@@ -36,3 +36,14 @@ when resuming work; do not substitute historical screenshots or an older branch.
 - Catalogue publication uses the maintainer's established signing procedure.
   Never replace the trusted key, bypass verification or mark a release reviewed
   without its maintainer's review.
+
+Latest user steering (2026-12-24), implemented by 0.4.1 / API 5:
+- Port the actual match scoreboard. Omit both kills and deaths unless complete
+  authoritative match totals are available; never infer kills from points.
+- Suppress visual explosions while enabled without changing wall-hole physics.
+- Increase menu typography, retain a larger play row in both font modes, and
+  expose the live minimap toggle in camera setup.
+- Keep menu feedback volume, increase modern game volume and restore the source
+  watched-rider turn gain. Do not rewrite the source sound assets.
+- API 5 adds the full scoreboard snapshot, visual-effect replacement and sound
+  balance metadata. 0.4.0's API 4 executable must also be upgraded for 0.4.1.

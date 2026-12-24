@@ -22,7 +22,7 @@ def lua(value):
 root = Path(__file__).resolve().parents[1]
 plugin = root / "plugins/modern-ui"
 replay = (plugin / "data/replay.json").read_text()
-sources = [(root / "src/modern-ui" / f"{name}.lua").read_text() for name in ("hud", "pages", "replay")]
+sources = [(root / "src/modern-ui" / f"{name}.lua").read_text() for name in ("hud", "scoreboard", "pages", "replay")]
 recording = json.loads(replay)
 # Index straight runs without changing any original point or timestamp. The Lua
 # sampler can skip redundant recorded updates while keeping exact clipped paths.

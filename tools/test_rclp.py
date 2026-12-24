@@ -32,6 +32,7 @@ def script(main=MAIN, **more):
 # what it is, its files, a part of what has to be said about it ('' for nothing)
 CASES = [
     ('a Rust API 2 skin', files(RUST, main_dot_lua=MAIN), ''),
+    ('a Rust API 5 skin', files(dict(RUST,api=5), main_dot_lua=MAIN), ''),
     ('API 2 needs its draw permission', files(dict(RUST,permissions=[]), main_dot_lua=MAIN), 'needs'),
     ('a look', look(), ''),
     ('a script', script(), ''),

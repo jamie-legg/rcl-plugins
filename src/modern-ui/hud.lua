@@ -1,6 +1,7 @@
 -- Aesthetics-only HUD, using the source typography and resource meters.
 local WHITE, MUTED, DARK = "#E6EDFA", "#ABBACF", "#26303F"
 local PEN = WHITE
+local scoreboard
 
 local function X(x) return (x + 1) * draw.width() / 2 end
 local function Y(y) return (1 - y) * 540 end
@@ -88,11 +89,12 @@ function on_load()
 end
 function on_settings()
   draw.replace("hud", true)
-  draw.replace("scores", false)
+  draw.replace("scores", true)
+  draw.replace("explosions", true)
 end
 function on_frame_hud()
   PEN = WHITE
-  if game.scores() then return end
+  if game.scores() then scoreboard() return end
   if draw.ink() then PEN = "#1C2430" end
   local me = game.me()
   if not me then return end

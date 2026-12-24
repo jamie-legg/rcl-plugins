@@ -2,6 +2,11 @@
 
 ## 2026-12-24
 
+- RCL-525: Aesthetics 0.4.1 ports the match scoreboard without incomplete K/D,
+  disables visual explosions, enlarges menu text, preserves play emphasis in
+  both font modes, balances modern game audio and adds the camera minimap toggle.
+  Requires the accompanying API 5 executable; see [0.4.1 validation](aesthetics-0.4.1-validation.md).
+
 - RCL-525: 0.3.1 corrects the undersized title/menu typography and left margin
   reported after installing 0.3.0. Confirmed that 0.3.0 was the new package,
   reproduced it on the exact a5d7c3d preview executable, and documented the

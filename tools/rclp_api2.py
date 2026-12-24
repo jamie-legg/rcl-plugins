@@ -1,4 +1,4 @@
-"""Catalogue-side checks for the standard Rust client's API 2–4 packages.
+"""Catalogue-side checks for the standard Rust client's API 2–5 packages.
 
 The native client's --plugin-check remains the authoritative asset validator.
 API 1's validator and catalogue signature format are unchanged.
@@ -26,7 +26,7 @@ def problems(files, info):
             bad(f'"{key}" needs one line of 1 to {limit} characters')
     permissions=info.get('permissions',[])
     if not isinstance(permissions,list) or len(permissions)>20 or any(not isinstance(p,str) or p not in PERMISSIONS for p in permissions):
-        bad('"permissions" contains an unknown API 2–4 permission')
+        bad('"permissions" contains an unknown API 2–5 permission')
         permissions=[]
     if len(set(permissions))!=len(permissions): bad('duplicate permission')
     hosts=info.get('hosts',[])
@@ -36,7 +36,7 @@ def problems(files, info):
     if ('web' in permissions)!=bool(hosts): bad('web permission and hosts must be provided together')
     allowed={'id','version','api','permissions','hosts','needs','actions'}|set(TEXT)
     for key in info:
-        if key not in allowed: bad(f'"{key}" is not an API 2–4 manifest field')
+        if key not in allowed: bad(f'"{key}" is not an API 2–5 manifest field')
     for field in ['needs','actions']:
         if field in info and (not isinstance(info[field],list) or len(info[field])>20): bad(f'"{field}" must be a list of at most 20 items')
     for name,body in files.items():

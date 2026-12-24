@@ -50,8 +50,9 @@ function draw_aesthetics_page(current)
     for i, guide in ipairs(guides) do if current.label == guide[1] then topic = i end end
     local guide = guides[topic]
     local w, scale = draw.width(), draw.scale()
+    local diagram_shift = 0
     local function x(v) return (v + 1) * w / 2 end
-    local function y(v) return (1 - v) * 540 end
+    local function y(v) return (1 - v - diagram_shift) * 540 end
     local function words(xx, yy, height, value, colour)
       draw.text(x(xx), y(yy) - height * 270, value, height * 540, colour or WHITE)
     end
@@ -62,7 +63,7 @@ function draw_aesthetics_page(current)
       line(ax, ay, ax - dx * .025 + dy * .012, ay - dy * .025 - dx * .012, WHITE)
       line(ax, ay, ax - dx * .025 - dy * .012, ay - dy * .025 + dx * .012, WHITE)
     end
-    local h = menu.preset("font") == "small" and .05 or .078
+    local h = menu.preset("font") == "small" and .0625 or .0975
     words(.02, .51, h, guide[2])
     local top, row = .39, ""
     for paragraph in (guide[3] .. "\n"):gmatch("(.-)\n") do
@@ -74,7 +75,11 @@ function draw_aesthetics_page(current)
       end
       words(.02, top, h * .8, row) top = top - h * .8 * 1.30 row = ""
     end
-    words(.02, -.39, .034, guide[4], MUTED)
+    -- Larger copy wraps onto more lines in a narrow window. Keep the note
+    -- and illustration below it rather than drawing through the last line.
+    local note_y = math.min(-.39, top + h * .8 * .55)
+    words(.02, note_y, .034, guide[4], MUTED)
+    diagram_shift = math.min(0, note_y + .39)
     if topic == 1 then
       line(.02, -.53, .88, -.53) line(.02, -.68, .88, -.68)
       line(.10, -.605, .78, -.605, WHITE) arrow(.78, -.605, 1, 0)
